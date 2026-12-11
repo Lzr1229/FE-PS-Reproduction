@@ -8,6 +8,15 @@
 - **实验进度**。MNIST 六种输入共 300 个历史准确率点吻合。四字母的 36 个二值权重和 16 项理论电压吻合。Fashion-MNIST 两列共 40 个评估点吻合，阵列峰值为 80.23%。四字母高噪声下的仿真与硬件差距仍待解释。[对照实验报告](../comparison/README.md)
 - **按需打开材料**。先读本页对应的小节，再按链接读代码和证据。查历史过程用独立版日志，复跑对照用作者附件报告。仅阅读代码和结果时，仓库文件已足够。[独立版过程记录](reproduction_log.md) · [对照复跑步骤](../comparison/README.md#4-复跑与交接)
 
+| 完整讲解 | 可以顺着算的例子 |
+| --- | --- |
+| [1. preprocess.py](../comparison/preprocess.md) | 数字 7 的相同笔画位置为什么会有不同亮度 |
+| [2. feps_array.py](code_walkthrough/feps_array.md) | 同一个像素在五种极化与脉冲条件下输出什么 |
+| [3. mnist_recognition.py](code_walkthrough/mnist_recognition.md) | 同一套权重怎样给三种数字 7 输入打分 |
+| [4. letter_recognition.py](code_walkthrough/letter_recognition.md) | 一个权重符号怎样让 N 端多出 4.8 V |
+| [5. fashion_recognition.py](code_walkthrough/fashion_recognition.md) | 连续目标什么时候跨越量化档位 |
+| [附录 · 数据下载和对照脚本](code_walkthrough/data_and_checks.md) | 文件校验、五个对照脚本及各自输出 |
+
 ```text
 MNIST 官方图像
 ├─ 训练集 → preprocess.py → train.npz ───────────────────┐
