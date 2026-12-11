@@ -1,5 +1,7 @@
 # 接手 FE-PS 独立复现
 
+此分支对应 `v2.0-author-comparison`。用户已开启对照阶段，允许阅读论文作者的公开附件。保留独立版源码和实验结果，继续用独立编写的验证脚本做对照。先阅读 [v2 结果与复跑步骤](comparison/README.md) 和[预处理图解](comparison/preprocess.md)。#1、#2、#4、#5 已有对照证据，#3 高噪声下仍缺逐样本硬件证据。以下独立版规定保留作历史背景。
+
 从 [README](README.md)、[过程记录](docs/reproduction_log.md)、[实验对照](docs/independent_reproduction.md) 和[复跑说明](docs/restore.md)了解上下文。基准标签为 `v1.0-independent`。接手时先确认当前分支、提交、未提交改动和相关 Issue。仅有读取权限时可做分析或在本地副本上工作，推送需要相应授权。
 
 ## 研究边界
@@ -11,7 +13,7 @@
 
 ## 下一次工作如何记录
 
-1. 先看[开放问题](https://github.com/Lzr1229/FE-PS-Reproduction/issues)。建议优先核对 MNIST 第 20 批的计数口径或 Fashion-MNIST 各轮状态占用情况，具体任务以用户当次要求为准。
+1. 先看[开放问题](https://github.com/Lzr1229/FE-PS-Reproduction/issues)和本分支的对照结果。问题状态可能晚于本地验证，具体任务以用户当次要求为准。
 2. 记录起始提交、配置、数据校验值、环境、随机种子与对照模型。每次优先改变一个变量，给复跑保留独立的输出路径。运行前确认上游数据匹配。
 3. 参照[实验记录模板](docs/experiment_template.md)留下命令、证据、失败尝试和仍未知的原因。提及准确率时写清样本量、批次或轮次、条件与模型。不要把单次观察写成因果结论。
 4. 交接时说明哪些步骤实际跑过、哪些只做了代码检查，以及下一个可验证的问题。聊天内容和本机未提交文件不会随仓库同步。

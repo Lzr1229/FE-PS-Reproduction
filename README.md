@@ -1,4 +1,14 @@
-# FE-PS 独立复现
+# FE-PS 作者代码对照 · v2.0-author-comparison
+
+本分支在 [v1.0-independent](https://github.com/Lzr1229/FE-PS-Reproduction/tree/v1.0-independent) 上新增对照实验。原始实现保留在 `src/`，对照脚本和数值结果都在 [comparison/](comparison/README.md)。从[预处理图解](comparison/preprocess.md)开始，或直接阅读[逐项证据和复跑命令](comparison/README.md)。
+
+| 对照项目 | 本次核验 |
+| --- | --- |
+| MNIST | 使用附件保存的测试输入，六条曲线的 300 个记录与作者历史文件吻合 |
+| 四字母 | 36 个二值符号和 16 项理论电压吻合。高噪声时仍有未解释的差距 |
+| Fashion-MNIST | GPU 按 16 张评估，软件和量化两列各 20 点与附件一致。阵列峰值 80.23%，末次 79.74% |
+
+## 以下为独立复现阶段的记录
 
 基于[论文原文](https://doi.org/10.1038/s41467-025-67103-x)、补充材料及公开测量表，独立实现三项铁电光伏传感器阵列实验。**v1.0-independent** 固定了 2026-12-11 的实现。三项实验已跑通，仍有未解释的差异。该版本未查看作者源码。
 
