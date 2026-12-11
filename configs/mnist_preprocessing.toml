@@ -1,0 +1,7 @@
+# Paper, Methods (p. 11): normalized MNIST foreground is strictly above 0.5.
+threshold = 0.5
+foreground_levels = [1.0, 0.67, 0.23, 0.11]
+
+# Reproduction choice: independent, uniform draws with NumPy PCG64.
+seed = 42
+

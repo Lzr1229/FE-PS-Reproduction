@@ -1,0 +1,11 @@
+# Paper Methods for the 28 × 28 FE-PS visual-adaptation experiment.
+batch_size = 20
+learning_rate = 0.15
+
+# Match the batch labels in the published source data for Figure 4e / 4f.
+updates = 980
+evaluate_every = 20
+
+# Independent reproduction choice for initialization and training order.
+seed = 42
+

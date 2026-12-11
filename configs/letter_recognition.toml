@@ -1,0 +1,12 @@
+# Supplementary Figures 25–27 and Equations S6–S8.
+epochs = 15
+weight_threshold = -0.2
+full_light_mw_cm2 = 70.0
+responsivity = 0.03
+offset_v = 0.3
+noise_std = [0.0, 0.1, 0.2, 0.3, 0.4, 0.5]
+samples_per_letter = 100
+
+# Independent reproduction settings.
+learning_rate = 0.15
+seed = 42

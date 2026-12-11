@@ -1,0 +1,63 @@
+{
+  "paper_doi": "10.1038/s41467-025-67103-x",
+  "source_sheet": "Fig. 5f",
+  "source_sha256": "16f16ab216fa1f9986fbcc1074784febe119c0c9d389a44e791239ba0c099009",
+  "settings": {
+    "batch_size": 16,
+    "learning_rate": 0.002,
+    "epochs": 20,
+    "threshold": 0.5,
+    "seed": 42
+  },
+  "input": "Fashion-MNIST, normalized pixel > threshold, same split and sample order for both models",
+  "class_order": [
+    "T-shirt/top",
+    "Trouser",
+    "Pullover",
+    "Dress",
+    "Coat",
+    "Sandal",
+    "Shirt",
+    "Sneaker",
+    "Bag",
+    "Ankle boot"
+  ],
+  "training": "SGD with softmax cross-entropy, no bias, shuffled per epoch, PCG64",
+  "initialization": "Identical weights at the measured state nearest zero volts",
+  "array_update": "Straight-through voltage gradient, bounded continuous target, nearest measured voltage after each batch",
+  "readout": "Lit pixel contributes its measured Vph, dark pixel contributes zero. Sum over 784 pixels.",
+  "read_time_s": 20.11015,
+  "light_mw_cm2": 54.0,
+  "final_accuracy": {
+    "software": 0.7844,
+    "feps": 0.7344
+  },
+  "peak_test_accuracy": {
+    "software": 0.7858,
+    "feps": 0.7559
+  },
+  "state_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    505,
+    6905,
+    430,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.2",
+    "torchvision": "0.28.0+cu132",
+    "openpyxl": "3.1.5"
+  }
+}

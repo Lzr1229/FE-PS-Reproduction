@@ -1,0 +1,35 @@
+# Local data, third-party publications and archives
+/data/
+/runs/
+/logs/
+/metrics/
+*.xlsx
+*.pdf
+*.zip
+*.zip.sha256
+# Track the published summaries and the three small final models only.
+/results/*
+!/results/processed_data/
+!/results/mnist_feps_array/
+!/results/mnist_recognition/
+!/results/letter_recognition/
+!/results/fashion_recognition/
+/results/**/*.npz
+!/results/mnist_recognition/weights.npz
+!/results/letter_recognition/model.npz
+!/results/fashion_recognition/model.npz
+# Local environments and secrets
+.env
+.env.*
+*.pem
+*.key
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

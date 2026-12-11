@@ -1,0 +1,61 @@
+{
+  "experiment": "MNIST recognition following empirical FE-PS array preprocessing",
+  "paper_doi": "10.1038/s41467-025-67103-x",
+  "model": "784-to-10 affine classifier, one checkpoint shared across all test inputs",
+  "training": "CPU, normalized MNIST train, seeded shuffle without replacement, SGD, cross-entropy on logits",
+  "initialization": "PyTorch Linear default weights and bias with the configured seed",
+  "settings": {
+    "batch_size": 20,
+    "learning_rate": 0.15,
+    "updates": 980,
+    "evaluate_every": 20,
+    "seed": 42
+  },
+  "train_split_size": 60000,
+  "training_examples_seen": 19600,
+  "test_split_size": 10000,
+  "input_sha256": {
+    "mnist_train": "fc84ac6d663ce6cf32a3864b043fb098d7c9997961839766b5eea45b678d83bc",
+    "mnist_test_randomized": "05886f3978c398d1d8c72571ce936c1bf0dc51d32ef7766f1395458ea8e47429",
+    "mnist_test_feps_outputs": "8293433590c8fcb99e244f3dbac2f0f66df7be244b389954f362e64f8b4e1bb8"
+  },
+  "published_source": {
+    "workbook": "41467_2025_67103_MOESM5_ESM.xlsx",
+    "sha256": "16f16ab216fa1f9986fbcc1074784febe119c0c9d389a44e791239ba0c099009",
+    "last_points": {
+      "Fig. 4e": {
+        "batch": 980,
+        "accuracy": {
+          "randomized_input": 0.8575,
+          "state_I_pulses_1": 0.8239,
+          "state_I_pulses_3": 0.8752,
+          "state_I_pulses_6": 0.9028
+        }
+      },
+      "Fig. 4f": {
+        "batch": 980,
+        "accuracy": {
+          "randomized_input": 0.8575,
+          "state_I_pulses_6": 0.9028,
+          "state_II_pulses_6": 0.8752,
+          "state_III_pulses_6": 0.6711
+        }
+      }
+    }
+  },
+  "final_accuracy": {
+    "randomized_input": 0.8592,
+    "state_I_pulses_1": 0.8215,
+    "state_I_pulses_3": 0.8742,
+    "state_I_pulses_6": 0.8992,
+    "state_II_pulses_6": 0.8742,
+    "state_III_pulses_6": 0.6773
+  },
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+cu132",
+    "matplotlib": "3.11.2",
+    "openpyxl": "3.1.5"
+  }
+}

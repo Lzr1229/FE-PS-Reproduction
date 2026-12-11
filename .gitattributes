@@ -1,0 +1,9 @@
+# Preserve baseline bytes across Windows and Unix clones.
+*.py text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv -text
+*.json -text
+*.png binary
+*.npz binary

@@ -1,0 +1,8 @@
+# Methods and Supplementary Figure 29.
+batch_size = 16
+learning_rate = 0.002
+epochs = 20
+
+# Independent settings for the binary input and epoch permutations.
+threshold = 0.5
+seed = 42

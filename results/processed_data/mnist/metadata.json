@@ -1,0 +1,38 @@
+{
+  "dataset": "MNIST",
+  "paper_doi": "10.1038/s41467-025-67103-x",
+  "source_directory": "data/MNIST/raw",
+  "settings": {
+    "threshold": 0.5,
+    "foreground_levels": [
+      1.0,
+      0.67,
+      0.23,
+      0.11
+    ],
+    "seed": 42
+  },
+  "sampling": {
+    "generator": "NumPy PCG64",
+    "distribution": "independent discrete uniform",
+    "pixel_order": "test image order, row-major within each image"
+  },
+  "splits": {
+    "train": {
+      "file": "train.npz",
+      "count": 60000,
+      "operation": "normalize"
+    },
+    "test": {
+      "file": "test.npz",
+      "count": 10000,
+      "operation": "normalize, threshold, then sample foreground brightness"
+    }
+  },
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.2",
+    "torch": "2.13.0+cu132",
+    "torchvision": "0.28.0+cu132"
+  }
+}
