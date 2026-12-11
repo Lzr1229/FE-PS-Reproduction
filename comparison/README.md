@@ -1,6 +1,6 @@
 # FE-PS 作者附件对照报告
 
-[预处理逐行图解](preprocess.md) · [独立版实验报告](../docs/independent_reproduction.md) · [独立版过程记录](../docs/reproduction_log.md) · [版本发布页](https://github.com/Lzr1229/FE-PS-Reproduction/releases/tag/v2.0-author-comparison)
+[代码讲解与交接导读](../docs/code_walkthrough.md) · [预处理逐行图解](preprocess.md) · [独立版实验报告](../docs/independent_reproduction.md) · [独立版过程记录](../docs/reproduction_log.md) · [版本发布页](https://github.com/Lzr1229/FE-PS-Reproduction/releases/tag/v2.0-author-comparison)
 
 2026-12-11 · 基线 `v1.0-independent`（`acaa3eb42cb2f2fd473b27582cbe4d803f217a81`）。本次单独编写对照脚本，未改动原始实现或训练结果。以下“吻合”均指列明的观测量，不能推出每个训练参数或每一张图片的预测都一样。
 

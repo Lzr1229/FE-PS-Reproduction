@@ -1,5 +1,7 @@
 # 接手 FE-PS 独立复现
 
+遇到代码讲解或续讲任务时，先打开[代码讲解与交接导读](docs/code_walkthrough.md)。按用户正在学的模块读取相关小节、源码和证据。新增讲解时更新对应章节，详细推导可通过相对链接附在导读中。
+
 此分支对应 `v2.0-author-comparison`。用户已开启对照阶段，允许阅读论文作者的公开附件。保留独立版源码和实验结果，继续用独立编写的验证脚本做对照。先阅读 [v2 结果与复跑步骤](comparison/README.md) 和[预处理图解](comparison/preprocess.md)。#1、#2、#4、#5 已有对照证据，#3 高噪声下仍缺逐样本硬件证据。以下独立版规定保留作历史背景。
 
 从 [README](README.md)、[过程记录](docs/reproduction_log.md)、[实验对照](docs/independent_reproduction.md) 和[复跑说明](docs/restore.md)了解上下文。基准标签为 `v1.0-independent`。接手时先确认当前分支、提交、未提交改动和相关 Issue。仅有读取权限时可做分析或在本地副本上工作，推送需要相应授权。

@@ -2,6 +2,8 @@
 
 本分支在 [v1.0-independent](https://github.com/Lzr1229/FE-PS-Reproduction/tree/v1.0-independent) 上新增对照实验。原始实现保留在 `src/`，对照脚本和数值结果都在 [comparison/](comparison/README.md)。从[预处理图解](comparison/preprocess.md)开始，或直接阅读[逐项证据和复跑命令](comparison/README.md)。
 
+按模块学习或交接时，使用[代码讲解与交接导读](docs/code_walkthrough.md)。导读从预处理沿数据流讲到阵列仿真和识别，附源码入口、实例和实验依据。
+
 | 对照项目 | 本次核验 |
 | --- | --- |
 | MNIST | 使用附件保存的测试输入，六条曲线的 300 个记录与作者历史文件吻合 |
