@@ -1,11 +1,13 @@
 # FE-PS 代码讲解与交接导读
 
-2026-12-11 · 适用于 [comparison/author-code](https://github.com/Lzr1229/FE-PS-Reproduction/tree/comparison/author-code)。两次实验快照分别见 [v1.0-independent](https://github.com/Lzr1229/FE-PS-Reproduction/tree/v1.0-independent) 和 [v2.0-author-comparison](https://github.com/Lzr1229/FE-PS-Reproduction/tree/v2.0-author-comparison)。
+2026-12-26 更新 · 适用于 [comparison/author-code](https://github.com/Lzr1229/FE-PS-Reproduction/tree/comparison/author-code)。两次实验快照分别见 [v1.0-independent](https://github.com/Lzr1229/FE-PS-Reproduction/tree/v1.0-independent) 和 [v2.0-author-comparison](https://github.com/Lzr1229/FE-PS-Reproduction/tree/v2.0-author-comparison)。
 
 ## 快速接手
 
+**当前进度**　#1、#2、#4、#5 已有对照证据。#3 的新证据来自补图 27 的 2,000 张字母图。固定模型后，最高噪声档的自生成样本均值为 80.54%，按版面读图为 80.00%，按像素扰动重新配对为 70.25%，补图 28 的硬件曲线约为 70.75%。分组是事后推断。继续核验需取得原始样本编号、加噪图片和四路输出，先核实分组，再比较逐图读数。[复跑和证据范围](../comparison/fig27/README.md)
+
 - **学习入口**。从第 1 节的预处理开始。第 2 节沿同一张图追踪阵列响应，第 3 节进入识别训练。四字母和 Fashion-MNIST 各自使用独立的输入、模型和评价指标。
-- **实验进度**。MNIST 六种输入共 300 个历史准确率点吻合。四字母的 36 个二值权重和 16 项理论电压吻合。Fashion-MNIST 两列共 40 个评估点吻合，阵列峰值为 80.23%。四字母高噪声下的仿真与硬件差距仍待解释。[对照实验报告](../comparison/README.md)
+- **实验进度**。MNIST 六种输入共 300 个历史准确率点吻合。四字母的 36 个二值权重和 16 项理论电压吻合。Fashion-MNIST 两列共 40 个评估点吻合，阵列峰值为 80.23%。四字母高噪声实验新增[输入分组核验](../comparison/fig27/README.md)。[对照实验报告](../comparison/README.md)
 - **按需打开材料**。先读本页对应的小节，再按链接读代码和证据。查历史过程用独立版日志，复跑对照用作者附件报告。仅阅读代码和结果时，仓库文件已足够。[独立版过程记录](reproduction_log.md) · [对照复跑步骤](../comparison/README.md#4-复跑与交接)
 
 | 完整讲解 | 可以顺着算的例子 |
@@ -62,7 +64,7 @@ Fashion-MNIST → fashion_recognition.py → 软件对照与 16 档阵列仿真
 
 `PATTERNS` 将 S、C、N、U 展平成四行、每行九个像素。`train()` 在四张干净图上做 15 次全批量更新，得到 4×9 连续权重。`run()` 以 −0.2 作阈值，得到 ±1 权重。`array_voltages()` 将像素强度转成光强和单像素电压，乘符号后按输出神经元求和。`evaluate_noise()` 在测试输入加入高斯噪声并截断至 [0,1]，各有噪声档位使用 400 张图。[训练与读出](../src/letter_recognition.py#L22-L95) · [二值化和对照](../src/letter_recognition.py#L122-L142)
 
-作者 `ANN_classification.py` 用种子 42 的正态随机初始化和学习率 0.2。控制实验中，只对齐初始化就从 35/36 提升到 36/36 个符号一致，同时对齐学习率则复现连续权重。干净测试的 16 个理论电压吻合。噪声标准差 0.5 时，权重对齐后的仿真为 81.25%，论文硬件约 71%。公开附件缺逐样本硬件读数，差异原因目前待查。[四组权重对照](../comparison/letters.csv) · [噪声证据和范围](../comparison/README.md#2-四字母权重与噪声)
+作者 `ANN_classification.py` 用种子 42 的正态随机初始化和学习率 0.2。控制实验中，只对齐初始化就从 35/36 提升到 36/36 个符号一致，同时对齐学习率则复现连续权重。干净测试的 16 个理论电压吻合。噪声标准差 0.5 时，自生成样本的种子 42 得到 81.25%。改用补图 27 的近似像素，按扰动强度重组后，同一读出模型得到 70.25%，论文硬件曲线约为 70.75%。仍缺原始样本编号和硬件读数。[四组权重对照](../comparison/letters.csv) · [补图 27 的输入分组](../comparison/fig27/README.md)
 
 ## 5. fashion_recognition.py｜权重怎样落到 16 个档位
 
